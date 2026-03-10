@@ -1,0 +1,1521 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Guion de respuestas - Soporte Vigilados</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: grid;
+            grid-template-columns: 30% 70%;
+            /* Dos columnas iguales */
+            height: 100vh;
+            /* Ocupa toda la altura de la ventana */
+        }
+
+        .columna-izquierda {
+            background-color: #ffffff;
+            /* Color gris claro */
+            padding: 0;
+        }
+
+        .columna-derecha {
+            background-color: #ffffff;
+            /* Color blanco */
+            padding: 20px;
+            border-left: 2px solid #0078d4;
+            /* Línea divisoria */
+            background: rgb(245, 245, 245);
+        }
+
+        .columna-derecha h2 {
+            font-family: arial, sans-serif;
+            font-size: 24px;
+        }
+
+        .bloque {
+            margin-bottom: 30px;
+            padding: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-family: arial, sans-serif;
+        }
+
+        button {
+            margin-top: 10px;
+            padding: 8px 12px;
+            cursor: pointer;
+        }
+
+        .menu-container {
+            position: sticky;
+            top: 0;
+            height: 97vh;
+            overflow-y: auto;
+
+            border-left: 2px solid #0078d4;
+            padding: 15px;
+            font-family: arial, sans-serif;
+            background: rgb(233, 233, 231);
+        }
+
+        .menu-container h2 {
+            font-family: arial, sans-serif;
+            font-size: 24px;
+            margin-top: 26px;
+            margin-bottom: 19px;
+        }
+
+        #search {
+            width: 98%;
+            padding: 8px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .menu-links {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .menu-links a {
+            text-decoration: none;
+            color: #0078d4;
+            font-size: 14px;
+            padding: 6px;
+            border-radius: 4px;
+            transition: background 0.3s;
+        }
+
+        .menu-links a:hover {
+            background: #e6f0fa;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        [id^="respuesta"] {
+            scroll-margin-top: 20px;
+        }
+
+        @media (max-width: 1024px) {
+            body {
+                grid-template-columns: 1fr;
+                /* menú debajo en pantallas pequeñas */
+            }
+
+            .menu-container {
+                position: relative;
+                height: auto;
+                border-left: none;
+                border-top: 2px solid #0078d4;
+            }
+        }
+
+        /* Botón flotante "Subir al inicio" */
+        .back-to-top {
+            font-size: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: fixed;
+            right: 24px;
+            bottom: 24px;
+            width: 44px;
+            height: 44px;
+            border: none;
+            border-radius: 999px;
+            background: #0078d4;
+            color: #fff;
+            line-height: 44px;
+            text-align: center;
+            cursor: pointer;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, .15);
+            opacity: 0;
+            transform: translateY(10px);
+            pointer-events: none;
+            transition: opacity .2s ease, transform .2s ease, background .2s ease;
+            z-index: 1000;
+        }
+
+        .back-to-top:hover {
+            background: #005ea6;
+        }
+
+        .back-to-top:focus-visible {
+            outline: 3px solid #c7e0f4;
+            outline-offset: 2px;
+        }
+
+        .back-to-top.show {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .back-to-top {
+                transition: none;
+            }
+        }
+
+
+        #miModal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            justify-content: center;
+            /* Centrado horizontal */
+            align-items: center;
+            /* Centrado vertical */
+        }
+
+        .modal-content {
+            background: #fff;
+            max-width: 80%;
+            max-height: 80%;
+            overflow-y: auto;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="columna-izquierda">
+        <div class="menu-container">
+            <h2>Busqueda respuesta</h2>
+
+            <div style="position:relative;">
+                <input type="text" id="search" placeholder="Buscar respuesta...">
+                <button id="clearSearch" type="button" aria-label="Limpiar búsqueda" title="Limpiar"
+                    style="position:absolute;right:.4rem;top:15%;transform:translateY(-50%);border:none;background:transparent;font-size:1.1rem;color:#666;display:none;cursor:pointer;">✕</button>
+            </div>
+
+            <div id="menu" class="menu-links">
+                <a href="#respuesta1">Atención fuera del alcance</a>
+                <a href="#respuesta2">Transferencia a PISIS o SISPRO</a>
+                <a href="#respuesta3">Documentación usuario nuevo NRVCC</a>
+                <a href="#respuesta4">Creación de usuario NRVCC</a>
+                <a href="#respuesta5">Archivos cargados</a>
+                <a href="#respuesta6">Transferencia interna</a>
+                <a href="#respuesta7">Con relación a la traza de correos</a>
+                <a href="#respuesta8">Con relación a la traza de correos 2da respuesta</a>
+                <a href="#respuesta9">Cambio correo electrónico</a>
+                <a href="#respuesta10">Validar archivos habilitados</a>
+                <a href="#respuesta11">Solicitud clasificación de grupo</a>
+                <a href="#respuesta12">Archivos a cargar básico</a>
+                <a href="#respuesta13">Error temporal plataforma</a>
+                <a href="#respuesta14">Solicitud de Nit</a>
+                <a href="#respuesta15">Historial información cargada</a>
+                <a href="#respuesta16">Validación usuario activo Nrvcc</a>
+                <a href="#respuesta17">Verificar despliegue cargue de archivos</a>
+                <a href="#respuesta18">PQRD no aplica para prestadores de servicios de salud</a>
+                <a href="#respuesta19">Retransmisiones - fechas inamovibles</a>
+                <a href="#respuesta20">Retransmisiones segunda respuesta</a>
+                <a href="#respuesta21">Nuevas fechas de retransmisión</a>
+                <a href="#respuesta22">Acceso primera vez Nrvcc</a>
+                <a href="#respuesta23">Consulta reportes a presentar</a>
+                <a href="#respuesta24">FT021 no se presenta</a>
+                <a href="#respuesta25">Falla interna o general</a>
+                <a href="#respuesta26">Valores hijos FT001</a>
+                <a href="#respuesta27">Error firma digital</a>
+                <a href="#respuesta28">La sumatoria de los saldos no corresponde</a>
+                <a href="#respuesta29">Validar historial de cargue</a>
+                <a href="#respuesta30">Caso duplicado</a>
+                <a href="#respuesta31">Solicitud carta o correo retransmision supersalud</a>
+                <a href="#respuesta32">Respuesta profesional o areá encargada</a>
+                <a href="#respuesta33">Buscar historial correo</a>
+                <a href="#respuesta34">Realizar prueba de cargue</a>
+                <a href="#respuesta35">Restablecimiento contraseña</a>
+                <a href="#respuesta36">Pruebas de acceso usuario nrvcc</a>
+                <a href="#respuesta37">Evidencia respuesta a vigilado</a>
+                <a href="#respuesta38">Sumatoria saldos FT003 y FT001</a>
+                <a href="#respuesta39">Consulta copilot</a>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="columna-derecha">
+        <button id="backToTop" type="button" class="back-to-top" aria-label="Subir al inicio"
+            title="Subir al inicio (↑)">↑</button>
+        <h2>Guion de repuestas</h2>
+
+        <div class="bloque">
+            <strong>Consulta:</strong> Atención fuera del alcance<br><br>
+            <strong>Respuesta:</strong>
+            <div id="respuesta1">
+                <p>Señor usuario, con relación a su petición, nos permitimos informarle que este canal es para atención
+                    en fallas tecnológicas y soporte de aplicaciones propias de la entidad.</p>
+                <p>Para atender su solicitud, lo invitamos a revisar los canales de atención en el siguiente enlace:</p>
+                <p><strong><a href="https://www.supersalud.gov.co/es-co/atencion-ciudadano/contactenos"
+                            target="_blank">https://www.supersalud.gov.co/es-co/atencion-ciudadano/contactenos</a></strong>
+                </p>
+                <p>Formule sus peticiones, quejas, reclamos o denuncias a través de nuestros canales oficiales. En esa
+                    sección encontrará los siguientes canales:</p>
+                <ul>
+                    <li>Formularios web para PQRD y solicitudes especiales</li>
+                    <li>Chat disponible las 24 horas</li>
+                    <li>Líneas de atención telefónica</li>
+                    <li>Opción de videollamada con asesor</li>
+                    <li>Puntos de atención</li>
+                    <li>Direcciones regionales y la ruta del consumidor</li>
+                </ul>
+            </div>
+            <button onclick="copiarConFormato('respuesta1')">Copiar respuesta</button>
+        </div>
+
+        <div class="bloque">
+            <strong>Consulta:</strong> Transferencia a pisis o sispro <br><br>
+            <strong>Respuesta:</strong>
+            <div id="respuesta2">
+                <p>Señor usuario, con relación a su petición, nos permitimos informarle La Superintendencia nacional de
+                    la salud no brinda soporte a la plataforma PISIS o SISPRO; para ello se recomienda comunicarse con
+                    el Ministerio De Salud.</p>
+                <p>Por favor realizar directamente la solicitud a (SOPORTE PISIS) esto con el fin de que le puedan dar
+                    la respuesta desde la entidad encargada, puede enviar su consulta al buzón de:</p>
+                <p><strong><a href="soportepisis@minsalud.gov.co"
+                            target="_blank">soportepisis@minsalud.gov.co</a></strong></p>
+                <p>Canal donde le pueden dar respuesta y asesoría a su a su solicitud relacionada con habilitar anexo u
+                    otros requerimientos sobre esa plataforma, ya que desde la supersalud, no se brinda soporte al
+                    aplicativo PISIS.</p>
+            </div>
+            <button onclick="copiarConFormato('respuesta2')">Copiar respuesta</button>
+        </div>
+
+        <div class="bloque">
+            <strong>Consulta:</strong> Documentacion usuario nuevo Nrvcc<br><br>
+            <strong>Respuesta:</strong>
+            <div id="respuesta3">
+                <p>Acusamos recibo de su solicitud. Como entidad nueva en el procedimiento de vigilancia, es importante
+                    considerar lo siguiente: </p>
+                <p>La Superintendencia Nacional de Salud tiene dos plataformas en las que su entidad debe estar
+                    registrada:</p>
+                <p><strong>- NRVCC</strong>, en donde deben realizar el reporte de información según la clasificación de
+                    su entidad.</p>
+                <p><strong>- GENESIS</strong>, donde podrá consultar la obligación generada de la Contribución. </p>
+                <p>Para la creación de usuario en la plataforma NRVCC, donde se debe realizar el reporte de información
+                    según la clasificación de su entidad es necesario que nos envíe los siguientes datos en respuesta a
+                    este correo: </p>
+                <ul>
+                    <li>NIT + dígito de verificación.</li>
+                    <li>Certificado registro único tributario actualizado(Rut) </li>
+                    <li>Fotocopia C.C del representante legal</li>
+                    <li>Certificado de existencia y representación legal con fecha de expedición menor a 30 días (cámara
+                        de comercio)</li>
+                    <li>Carta membretada y firmada por el representante legal donde se especifique el correo autorizado
+                        para registrar en la plataforma</li>
+                    <li>Línea de negocio a la cual pertenece la empresa</li>
+                </ul>
+            </div>
+            <button onclick="copiarConFormato('respuesta3')">Copiar respuesta</button>
+        </div>
+
+        <div class="bloque">
+            <strong>Consulta:</strong> Usuario creado Nrvcc<br><br>
+            <strong>Respuesta:</strong>
+            <div id="respuesta4">
+                <p>De acuerdo con la solicitud de usuario de acceso en NRVCC se procede a verificar los datos que se
+                    suministraron y se realiza la creación del usuario en NRVCC, por favor ingrese a la plataforma con
+                    las siguientes credenciales:</p>
+                <br>
+                <p><strong>- Usuario:</strong> NIT de la entidad sin dígito de verificación</p>
+                <p><strong>- Contraseña:</strong> Super.2019</p>
+                <br>
+                <p>No olvide realizar su clasificación de normas contables NIIF en la plataforma tan pronto acceda por
+                    primera vez. </p>
+                <p>seleccione la pestaña de Datos generales y diligencie su grupo de clasificación contable, al momento
+                    de realizar esto confirmar la actualización de la información.</p>
+                <p>Así mismo se relaciona el enlace del Instructivo NRVCC, manual Usuario Vigilado</p>
+                <p><a
+                        href="https://docs.supersalud.gov.co/PortalWeb/Juridica/CU%20Otros/Instructivo_NRVCC.pdf ">https://docs.supersalud.gov.co/PortalWeb/Juridica/CU%20Otros/Instructivo_NRVCC.pdf</a>
+                </p>
+                <br>
+                <p style="color: green;"><strong>- NOTA:</strong></p>
+                <p>para darle continuidad a la activación de usuario se le informara a soporte del aplicativo Genesis
+                    para la activación del usuario.</p>
+                <p>En caso de que el cargue no sea exitoso tras esta validación, les agradecemos remitir evidencia del
+                    inconveniente (captura de pantalla, mensaje de error, etc.) para poder revisar y dar solución
+                    oportuna.</p>
+            </div>
+            <button onclick="copiarConFormato('respuesta4')">Copiar respuesta</button>
+        </div>
+
+        <div class="bloque">
+            <strong>Consulta:</strong> Archivos cargados<br><br>
+            <strong>Respuesta:</strong>
+            <div id="respuesta5">
+                <p>Se valida en la plataforma la vigencia y el periodo mencionado, actualmente se identifica que los
+                    archivos XXXX se cargaron correctamente. Como se evidencia en acontinuación</p>
+                <p>En caso de que el cargue no sea exitoso tras esta validación, les agradecemos remitir evidencia del
+                    inconveniente (captura de pantalla, mensaje de error, etc.) para poder revisar y dar solución
+                    oportuna. </p>
+                <br>
+                <p style="color: green;"><strong>- NOTA:</strong></p>
+                <p>Es fundamental tener presente que la responsabilidad de garantizar que la información reportada sea
+                    veraz, completa y de calidad recae exclusivamente en el representante legal de la entidad vigilada,
+                    conforme a lo establecido en la Circular Externa 016 de 2016 y demás normativas vigentes. Esta
+                    medida busca asegurar la transparencia y confiabilidad de los datos suministrados al sistema.</p>
+                <p>La Superintendencia Nacional de Salud no realiza correcciones ni modificaciones a los archivos
+                    cargados por las entidades vigiladas. En caso de presentarse errores, corresponde a la entidad
+                    realizar las revisiones necesarias siguiendo los instructivos establecidos, ajustar el archivo y
+                    proceder con el cargue conforme a las indicaciones del sistema NRVCC. </p>
+            </div>
+            <button onclick="copiarConFormato('respuesta5')">Copiar respuesta</button>
+        </div>
+
+        <div class="bloque">
+            <strong>Consulta:</strong> Según su solicitud se traslada<br><br>
+            <strong>Respuesta:</strong>
+            <div id="respuesta6">
+                <p>Según su solicitud se traslada la gestión por competencia interna al área o profesional que
+                    corresponde, donde podrán brindarle el alcance requerido a su petición. </p>
+                <br>
+                <p style="color: green;"><strong>- NOTA:</strong></p>
+                <p>Es fundamental tener presente que la responsabilidad de garantizar que la información reportada sea
+                    veraz, completa y de calidad recae exclusivamente en el representante legal de la entidad vigilada,
+                    conforme a lo establecido en la Circular Externa 016 de 2016 y demás normativas vigentes. Esta
+                    medida busca asegurar la transparencia y confiabilidad de los datos suministrados al sistema.</p>
+                <p>La Superintendencia Nacional de Salud no realiza correcciones ni modificaciones a los archivos
+                    cargados por las entidades vigiladas. En caso de presentarse errores, corresponde a la entidad
+                    realizar las revisiones necesarias siguiendo los instructivos establecidos, ajustar el archivo y
+                    proceder con el cargue conforme a las indicaciones del sistema NRVCC. </p>
+            </div>
+            <button onclick="copiarConFormato('respuesta6')">Copiar respuesta</button>
+        </div>
+
+        <div class="bloque">
+            <strong>Consulta:</strong> Con relación a la traza de correos<br><br>
+            <strong>Respuesta:</strong>
+            <div id="respuesta7">
+                <p>Con relación a la traza de correos me permito solicitar de su amable asesoría con respecto a la
+                    gestión que se le debe dar al siguiente vigilado o dar respuesta a la solicitud según corresponda.
+                </p>
+                <p>Solicitan .....</p>
+            </div>
+            <button onclick="copiarConFormato('respuesta7')">Copiar respuesta</button>
+        </div>
+
+        <div class="bloque">
+            <strong>Consulta:</strong> Con relación a la traza de correos 2da respuesta<br><br>
+            <strong>Respuesta:</strong>
+            <div id="respuesta8">
+                <p>Con relación a la traza de correos me permito solicitar de su amable asesoría con respecto a la
+                    gestión que se le debe dar al siguiente vigilado o dar respuesta a la solicitud según corresponda,
+                    presenta problemas al validar el archivo ..... </p>
+                <p><strong>- Vigilado</strong></p>
+                <p>Municipio de BARRANCO DE LOBA – 800015991 </p>
+                <p><strong>- Reporte:</strong></p>
+                <p>Año: 2024, Reporte: Trimestral, Periodo: Primer trimestre - 40</p>
+                <p><strong>- Error</strong></p>
+                <p>"La entidad territorial no registra información de Programación y ejecución presupuestal de ingresos
+                    del Fondo Local de Salud (Archivo FT035), para este periodo. Por tanto, primero deben cargar
+                    correctamente, firmado digitalmente el archivo tipo FT035 y posteriormente proceder a validar y
+                    cargar el archivo tipo FT036 de este periodo"</p>
+                <img style="height: 150px;"
+                    src="https://supersalud-my.sharepoint.com/personal/leonardo_lombana_supersalud_gov_co/Documents/Documents/guionesDeRespuesta_Web/Transferencia1.jpg"
+                    alt="Imagen desde OneDrive">
+                <p><strong>- Validación</strong></p>
+                <p>En la aplicación se evidencia el cargue exitoso del formato FT035</p>
+                <img style="height:350px;"
+                    src="https://supersalud-my.sharepoint.com/personal/leonardo_lombana_supersalud_gov_co/Documents/Documents/guionesDeRespuesta_Web/Transferencia2.jpg"
+                    alt="Imagen desde OneDrive">
+            </div>
+            <button onclick="copiarConFormato('respuesta8')">Copiar respuesta</button>
+        </div>
+
+        <div class="bloque">
+            <strong>Consulta:</strong> Cambio correo electrónico<br><br>
+            <strong>Respuesta:</strong>
+            <div id="respuesta9">
+                <p>Se realiza la modificación correspondiente, por favor validar, efectuar la verificación de email
+                    ingresando el numero de nit sin numero de verificación en "consultar información de acceso" se vera
+                    reflejado el correo modificado, posteriormente acceder con usuario y contraseña. </p>
+                <p>En caso de que el cargue no sea exitoso tras esta validación, les agradecemos remitir evidencia del
+                    inconveniente (captura de pantalla, mensaje de error, etc.) para poder revisar y dar solución
+                    oportuna.</p>
+            </div>
+            <button onclick="copiarConFormato('respuesta9')">Copiar respuesta</button>
+        </div>
+
+        <div class="bloque">
+            <strong>Consulta:</strong> Validar archivos habilitados<br><br>
+            <strong>Respuesta:</strong>
+            <div id="respuesta10">
+                <p>Se valida la información de la entidad en la plataforma NRVCC y para activar los catálogos de
+                    archivos a cargar se requiere que me indique, su Identificador del Negocio y el Grupo de
+                    clasificación de la entidad. </p>
+                <p>En caso de que el cargue no sea exitoso tras esta validación, les agradecemos remitir evidencia del
+                    inconveniente (captura de pantalla, mensaje de error, etc.) para poder revisar y dar solución
+                    oportuna. </p>
+            </div>
+            <button onclick="copiarConFormato('respuesta10')">Copiar respuesta</button>
+        </div>
+
+        <div class="bloque">
+            <strong>Consulta:</strong> Solicitud clasificación de grupo<br><br>
+            <strong>Respuesta:</strong>
+            <div id="respuesta11">
+                <p>Me permito solicitar su colaboración para la clasificación de grupo e identificador de negocio que
+                    corresponde al vigilado que será creado en la plataforma NRVCC, con el fin de garantizar una
+                    correcta asignación de permisos y funcionalidades según el rol de cada grupo.</p>
+            </div>
+            <button onclick="copiarConFormato('respuesta11')">Copiar respuesta</button>
+        </div>
+
+        <div class="bloque">
+            <strong>Consulta:</strong> Archivos a cargar basico<br><br>
+            <strong>Respuesta:</strong>
+            <div id="respuesta12">
+                <p>Por favor realizar la validación de los archivos a presentar según su grupo de clasificación en la
+                    página de Supersalud,</p>
+
+                <p><a
+                        href="https://www.supersalud.gov.co/es-co/transparencia-y-acceso-a-la-informacion-publica/obligacion-de-reporte-de-informacion-espec%C3%ADfica-por-parte-de-la-entidad/reporte-de-circular-unica">https://www.supersalud.gov.co/es-co/transparencia-y-acceso-a-la-informacion-publica/obligacion-de-reporte-de-informacion-espec%C3%ADfica-por-parte-de-la-entidad/reporte-de-circular-unica</a>
+                </p>
+
+                <p>Realizar la prueba ingresando a la plataforma nrvcc inicialmente en la pestaña "Validar Archivo"
+                    seleccionar el año, reporte y periodo, posteriormente realizar el cargue oficiale en la pestaña
+                    "Cargar Archivo". </p>
+                <p>En caso de que el cargue no sea exitoso tras esta validación, les agradecemos remitir evidencia del
+                    inconveniente (captura de pantalla, mensaje de error, etc.) para poder revisar y dar solución
+                    oportuna.</p>
+                <p style="color: green;"><strong>- NOTA:</strong></p>
+                <p>Es fundamental tener presente que la responsabilidad de garantizar que la información reportada sea
+                    veraz, completa y de calidad recae exclusivamente en el representante legal de la entidad vigilada,
+                    conforme a lo establecido en la Circular Externa 016 de 2016 y demás normativas vigentes. Esta
+                    medida busca asegurar la transparencia y confiabilidad de los datos suministrados al sistema.</p>
+                <p>La Superintendencia Nacional de Salud no realiza correcciones ni modificaciones a los archivos
+                    cargados por las entidades vigiladas. En caso de presentarse errores, corresponde a la entidad
+                    realizar las revisiones necesarias siguiendo los instructivos establecidos, ajustar el archivo y
+                    proceder con el cargue conforme a las indicaciones del sistema NRVCC.</p>
+            </div>
+            <button onclick="copiarConFormato('respuesta12')">Copiar respuesta</button>
+        </div>
+
+        <div class="bloque">
+            <strong>Consulta:</strong> Error temporal plataforma<br><br>
+            <strong>Respuesta:</strong>
+            <div id="respuesta13">
+                <p>Es importante indicar que este inconveniente es temporal y no es general del Sistema NRVCC, por
+                    tanto, con el propósito de que pueda solucionar el inconveniente, si aún se les presenta, por favor
+                    intentar el acceso nuevamente a través de otro navegador, en modo incognito ò en privado. </p>
+                <p>Realizar la prueba ingresando a la plataforma nrvcc inicialmente en la pestaña "Validar Archivo"
+                    seleccionar el año, reporte y periodo, posteriormente realizar el cargue oficiale en la pestaña
+                    "Cargar Archivo". </p>
+                <p>En caso de que el cargue no sea exitoso tras esta validación, les agradecemos remitir evidencia del
+                    inconveniente (captura de pantalla, mensaje de error, etc.) para poder revisar y dar solución
+                    oportuna.</p>
+                <p style="color: green;"><strong>- NOTA:</strong></p>
+                <p>Es fundamental tener presente que la responsabilidad de garantizar que la información reportada sea
+                    veraz, completa y de calidad recae exclusivamente en el representante legal de la entidad vigilada,
+                    conforme a lo establecido en la Circular Externa 016 de 2016 y demás normativas vigentes. Esta
+                    medida busca asegurar la transparencia y confiabilidad de los datos suministrados al sistema.</p>
+                <p>La Superintendencia Nacional de Salud no realiza correcciones ni modificaciones a los archivos
+                    cargados por las entidades vigiladas. En caso de presentarse errores, corresponde a la entidad
+                    realizar las revisiones necesarias siguiendo los instructivos establecidos, ajustar el archivo y
+                    proceder con el cargue conforme a las indicaciones del sistema NRVCC.</p>
+            </div>
+            <button onclick="copiarConFormato('respuesta13')">Copiar respuesta</button>
+        </div>
+
+        <div class="bloque">
+            <strong>Consulta:</strong> Solicitud de Nit <br><br>
+            <strong>Respuesta:</strong>
+            <div id="respuesta14">
+                <p>Por favor indicarme el Nit, nombre de la entidad, año, periodo y tipo de archivo (FT, ST, FP) con el
+                    que se está realizando el cargue de la información, les agradecemos remitir evidencia del
+                    inconveniente (captura de pantalla, mensaje de error, etc.) para poder revisar y dar solución
+                    oportuna. </p>
+            </div>
+            <button onclick="copiarConFormato('respuesta14')">Copiar respuesta</button>
+        </div>
+
+        <div class="bloque">
+            <strong>Consulta:</strong> Historial información cargada<br><br>
+            <strong>Respuesta:</strong>
+            <div id="respuesta15">
+                <p>Se valida la información de año y periodo mencionados, actualmente se identifican los siguientes
+                    archivos cargados en la plataforma nrvcc</p>
+                <p>En caso de que el cargue no sea exitoso tras esta validación, les agradecemos remitir evidencia del
+                    inconveniente (captura de pantalla, mensaje de error, etc.) para poder revisar y dar solución
+                    oportuna.</p>
+                <p style="color: green;"><strong>- NOTA:</strong></p>
+                <p>Es fundamental tener presente que la responsabilidad de garantizar que la información reportada sea
+                    veraz, completa y de calidad recae exclusivamente en el representante legal de la entidad vigilada,
+                    conforme a lo establecido en la Circular Externa 016 de 2016 y demás normativas vigentes. Esta
+                    medida busca asegurar la transparencia y confiabilidad de los datos suministrados al sistema.</p>
+                <p>La Superintendencia Nacional de Salud no realiza correcciones ni modificaciones a los archivos
+                    cargados por las entidades vigiladas. En caso de presentarse errores, corresponde a la entidad
+                    realizar las revisiones necesarias siguiendo los instructivos establecidos, ajustar el archivo y
+                    proceder con el cargue conforme a las indicaciones del sistema NRVCC.</p>
+            </div>
+            <button onclick="copiarConFormato('respuesta15')">Copiar respuesta</button>
+        </div>
+
+        <div class="bloque">
+            <strong>Consulta:</strong> Validación usuario activo Nrvcc<br><br>
+            <strong>Respuesta:</strong>
+            <div id="respuesta16">
+                <p>Se valida que la clasificación corresponde a la informada en la traza de correo, realizar la prueba
+                    ingresando a la plataforma en la pestaña "Cargar Archivo" seleccionar el año, reporte y periodo.</p>
+                <p>En caso de que el cargue no sea exitoso tras esta validación, les agradecemos remitir evidencia del
+                    inconveniente (captura de pantalla, mensaje de error, etc.) para poder revisar y dar solución
+                    oportuna.</p>
+                <p style="color: green;"><strong>- NOTA:</strong></p>
+                <p>Es fundamental tener presente que la responsabilidad de garantizar que la información reportada sea
+                    veraz, completa y de calidad recae exclusivamente en el representante legal de la entidad vigilada,
+                    conforme a lo establecido en la Circular Externa 016 de 2016 y demás normativas vigentes. Esta
+                    medida busca asegurar la transparencia y confiabilidad de los datos suministrados al sistema.</p>
+                <p>La Superintendencia Nacional de Salud no realiza correcciones ni modificaciones a los archivos
+                    cargados por las entidades vigiladas. En caso de presentarse errores, corresponde a la entidad
+                    realizar las revisiones necesarias siguiendo los instructivos establecidos, ajustar el archivo y
+                    proceder con el cargue conforme a las indicaciones del sistema NRVCC.</p>
+            </div>
+            <button onclick="copiarConFormato('respuesta16')">Copiar respuesta</button>
+        </div>
+
+        <div class="bloque">
+            <strong>Consulta:</strong> Verificar despliegue cargue de archivos<br><br>
+            <strong>Respuesta:</strong>
+            <div id="respuesta17">
+                <p>Con relación a su solicitud de disponibilidad de opciones de reporte nos permitimos informarle que se
+                    culmina la configuración del usuario de su entidad asignándole grupo de clasificación, por lo que
+                    agradecemos que ingrese nuevamente a la plataforma y verifique que las opciones de validación y
+                    cargue de los diferentes archivos tipo se encuentran habilitados. </p>
+                <p>En caso de que el cargue no sea exitoso tras esta validación, les agradecemos remitir evidencia del
+                    inconveniente (captura de pantalla, mensaje de error, etc.) para poder revisar y dar solución
+                    oportuna.</p>
+                <p style="color: green;"><strong>- NOTA:</strong></p>
+                <p>Es fundamental tener presente que la responsabilidad de garantizar que la información reportada sea
+                    veraz, completa y de calidad recae exclusivamente en el representante legal de la entidad vigilada,
+                    conforme a lo establecido en la Circular Externa 016 de 2016 y demás normativas vigentes. Esta
+                    medida busca asegurar la transparencia y confiabilidad de los datos suministrados al sistema.</p>
+                <p>La Superintendencia Nacional de Salud no realiza correcciones ni modificaciones a los archivos
+                    cargados por las entidades vigiladas. En caso de presentarse errores, corresponde a la entidad
+                    realizar las revisiones necesarias siguiendo los instructivos establecidos, ajustar el archivo y
+                    proceder con el cargue conforme a las indicaciones del sistema NRVCC.</p>
+            </div>
+            <button onclick="copiarConFormato('respuesta17')">Copiar respuesta</button>
+        </div>
+
+        <div class="bloque">
+            <strong>Consulta:</strong> PQRD no aplica para prestadores de servicios de salud<br><br>
+            <strong>Respuesta:</strong>
+            <div id="respuesta18">
+                <p>La Superintendencia Nacional de Salud cuenta con un Sistema de PQRD que permite realizar la
+                    radicación y traslado en línea de los reclamos a las entidades encargadas del aseguramiento: EPS,
+                    ARL, Compañías de Seguros, Empresas de Medicina Prepagada, entidades Adaptadas al Sistema, entidades
+                    Territoriales y entidades de Regímenes de Excepción y Especial, en atención a que les compete
+                    garantizar la prestación efectiva de los servicios de salud y dar respuesta oportuna a los usuarios,
+                    dentro de los términos que señala en la Circular Externa No. 2023151000000010-5 de 2023.</p>
+                <p>En ningún caso las PQRD se trasladan a los prestadores de servicios de salud. </p>
+            </div>
+            <button onclick="copiarConFormato('respuesta18')">Copiar respuesta</button>
+        </div>
+
+        <div class="bloque">
+            <strong>Consulta:</strong> Retransmisiones - fechas inamovibles<br><br>
+            <strong>Respuesta:</strong>
+            <div id="respuesta19">
+                <p>En caso de que se requiera efectuar un cambio en el periodo que está intentando hacer el cargue,
+                    requerirá solicitar una retransmisión de ese periodo, la cual deberá ser aprobada por la delegatura
+                    a la cual pertenece su entidad.</p>
+                <p>Como se indica en la circular externa 016 de 2016 (circular única) las fechas de reporte de los
+                    archivos tipo son inamovibles, en caso de que no pueda reportar información por la circunstancia que
+                    sea, se recuerda que la plataforma NRVCC siempre estará habilitada para el reporte, Tenga en cuenta
+                    que debe realizar este proceso de validación y cargue de manera correcta y oportuna.</p>
+                <p>Según su solicitud, se remite la circular Externa 2021151000000007-5 DE 2021 donde informa de las
+                    retransmisiones de los archivos tipo, validar instrucción 4.</p>
+                <img style="height: 70px;"
+                    src="https://supersalud-my.sharepoint.com/personal/leonardo_lombana_supersalud_gov_co/Documents/Documents/guionesDeRespuesta_Web/retransmision.png"
+                    alt="Imagen desde OneDrive">
+                <p>En caso tal de no estar de acuerdo con lo anteriormente informado en la circular es necesario que
+                    radique su requerimiento en el siguiente buzón: <strong>correointernosns@supersalud.gov.co</strong>,
+                    relacionando la siguiente información: </p>
+                <ul>
+                    <li>Nit</li>
+                    <li>Razón Social</li>
+                    <li>Nombre de representante legal</li>
+                    <li>Numero de contacto</li>
+                    <li>Solicitud lo más puntual y claro posible sobre el proceso o aclaración de lo que se requiere
+                    </li>
+                    <li>En su comunicado solicitar que lo escalen a la delegatura para “ <strong>Prestadores de
+                            servicios de salud</strong>”</li>
+                </ul>
+                <p>Con lo mencionado anteriormente, es fundamental tener presente que la responsabilidad de garantizar
+                    que la información reportada sea veraz, completa y de calidad recae exclusivamente en el
+                    representante legal de la entidad vigilada, conforme a lo establecido en la Circular Externa 016 de
+                    2016 y demás normativas vigentes. Esta medida busca asegurar la transparencia y confiabilidad de los
+                    datos suministrados al sistema.</p>
+                <p>La Superintendencia Nacional de Salud no realiza correcciones ni modificaciones a los archivos
+                    cargados por las entidades vigiladas. En caso de presentarse errores, corresponde a la entidad
+                    realizar las revisiones necesarias siguiendo los instructivos establecidos, ajustar el archivo y
+                    proceder con el cargue conforme a las indicaciones del sistema NRVCC.</p>
+                <p> <strong>Delegatura para operadores logísticos de tecnologías en salud y gestores farmacéuticos
+                    </strong> </p>
+                <p> <strong>Delegatura para entidades territoriales y generadores, recaudadores y administradores de
+                        recursos del sgsss </strong></p>
+            </div>
+            <button onclick="copiarConFormato('respuesta19')">Copiar respuesta</button>
+        </div>
+
+        <div class="bloque">
+            <strong>Consulta:</strong> Retransmisiones segunda respuesta<br><br>
+            <strong>Respuesta:</strong>
+            <div id="respuesta20">
+                <p>Agradecemos su comunicación y el reporte relacionado con el cargue del archivo tipo FT018 de la UMD
+                    sin la firma del contador público. Entendemos la situación y la importancia de contar con la
+                    documentación completa y validada. </p>
+                <p>Sin embargo, es importante informarle que, conforme a lo establecido en la Circular Externa 016 de
+                    2016 (Circular Única), las fechas de reporte de los archivos tipo son inamovibles y los errores en
+                    los cargues no pueden ser modificados ni eliminados por los canales de soporte técnico. Esto se debe
+                    a que cada entidad es responsable de realizar el proceso de validación y cargue de manera correcta y
+                    oportuna, garantizando así la transparencia en los trámites ante la Superintendencia. </p>
+                <p>En este sentido, la plataforma NRVCC permanece habilitada para la retransmisión de archivos, siempre
+                    que se cumpla con lo estipulado en la Circular Externa 2021151000000007-5 de 2021, especialmente en
+                    la instrucción 4, que detalla el procedimiento para retransmisiones.</p>
+                <p>Por tal motivo lo anteriormente informado en la circular es necesario que radique su requerimiento en
+                    el siguiente buzón:<strong>correointernosns@supersalud.gov.co</strong>, relacionando la siguiente
+                    información: </p>
+                <ul>
+                    <li>Nit</li>
+                    <li>Razón Social</li>
+                    <li>Nombre de representante legal</li>
+                    <li>Numero de contacto</li>
+                    <li>Solicitud lo más puntual y claro posible sobre el proceso o aclaración de lo que se requiere
+                    </li>
+                    <li>En su comunicado solicitar que lo escalen a la delegatura para “ <strong>Prestadores de
+                            servicios de salud</strong>”</li>
+                </ul>
+                <p>Con lo mencionado anteriormente, es fundamental tener presente que la responsabilidad de garantizar
+                    que la información reportada sea veraz, completa y de calidad recae exclusivamente en el
+                    representante legal de la entidad vigilada, conforme a lo establecido en la Circular Externa 016 de
+                    2016 y demás normativas vigentes. Esta medida busca asegurar la transparencia y confiabilidad de los
+                    datos suministrados al sistema.</p>
+                <p>La Superintendencia Nacional de Salud no realiza correcciones ni modificaciones a los archivos
+                    cargados por las entidades vigiladas. En caso de presentarse errores, corresponde a la entidad
+                    realizar las revisiones necesarias siguiendo los instructivos establecidos, ajustar el archivo y
+                    proceder con el cargue conforme a las indicaciones del sistema NRVCC. </p>
+                <p> <strong>Delegatura para operadores logísticos de tecnologías en salud y gestores farmacéuticos
+                    </strong> </p>
+                <p> <strong>Delegatura para entidades territoriales y generadores, recaudadores y administradores de
+                        recursos del sgsss </strong></p>
+            </div>
+            <button onclick="copiarConFormato('respuesta20')">Copiar respuesta</button>
+        </div>
+
+        <div class="bloque">
+            <strong>Consulta:</strong> Nuevas fechas de retransmisión<br><br>
+            <strong>Respuesta:</strong>
+            <div id="respuesta21">
+                <p>Se expedirá una nueva comunicación oficial en la que se autoriza la retransmisión para los años y
+                    periodos solicitados. Esta medida busca garantizar claridad y respaldo formal al proceso.</p>
+                <p>Agradecemos su paciencia y comprensión mientras se finalizan los detalles administrativos. Tan pronto
+                    esté disponible, la entidad Supersalud estará compartiendo la información por este medio, estar
+                    atento a dicho comunicado.</p>
+                <p style="color: green;"><strong>- NOTA:</strong></p>
+                <p>Es fundamental tener presente que la responsabilidad de garantizar que la información reportada sea
+                    veraz, completa y de calidad recae exclusivamente en el representante legal de la entidad vigilada,
+                    conforme a lo establecido en la Circular Externa 016 de 2016 y demás normativas vigentes. Esta
+                    medida busca asegurar la transparencia y confiabilidad de los datos suministrados al sistema.</p>
+                <p>La Superintendencia Nacional de Salud no realiza correcciones ni modificaciones a los archivos
+                    cargados por las entidades vigiladas. En caso de presentarse errores, corresponde a la entidad
+                    realizar las revisiones necesarias siguiendo los instructivos establecidos, ajustar el archivo y
+                    proceder con el cargue conforme a las indicaciones del sistema NRVCC.</p>
+            </div>
+            <button onclick="copiarConFormato('respuesta21')">Copiar respuesta</button>
+        </div>
+
+        <div class="bloque">
+            <strong>Consulta:</strong> Acceso primera vez Nrvcc<br><br>
+            <strong>Respuesta:</strong>
+            <div id="respuesta22">
+                <p>Realizar los siguientes pasos:</p>
+                <p>1. Ingresar al siguiente enlace: <strong><a
+                            href="https://nrvcc.supersalud.gov.co/Account/Login">https://nrvcc.supersalud.gov.co/Account/Login</a></strong>
+                </p>
+                <p>2. Indicar el Nit en el campo consultar información de acceso, Sin el número de verificación en el
+                    campo consultar información de acceso, hacer clic en el botón "Consultar"</p>
+                <img style="height: 150px;"
+                    src="https://supersalud-my.sharepoint.com/personal/leonardo_lombana_supersalud_gov_co/Documents/Documents/guionesDeRespuesta_Web/acceso.jpg"
+                    alt="Imagen desde OneDrive">
+                <p>3. Verificar que el correo en el campo email esta correcto, posteriormente hacer clic en "Enviar
+                    acceso"</p>
+                <img style="height: 90px;"
+                    src="https://supersalud-my.sharepoint.com/personal/leonardo_lombana_supersalud_gov_co/Documents/Documents/guionesDeRespuesta_Web/acceso1.jpg"
+                    alt="Imagen desde OneDrive">
+                <p>4. Diríjase al campo "Iniciar Sesión" e ingrese con las siguientes credenciales:</p>
+                <ul>
+                    <li><strong>Usuario:</strong> Nit de la entidad sin digito de verificación</li>
+                    <li><strong>Contraseña:</strong> Super.2019</li>
+                </ul>
+                <p>No olvide realizar su clasificación de normas contables NIIF en la plataforma tan pronto acceda por
+                    primera vez</p>
+                <p>seleccione la pestaña de Datos generales y diligencie su grupo de clasificación contable, al momento
+                    de realizar esto confirmar la actualización de la información. </p>
+                <p>Adicionalmente se envía adjunto el enlace del Instructivo de gestión en NRVCC</p>
+                <p><strong>- Manual Usuario Vigilado </strong></p>
+                <p><a
+                        href="https://docs.supersalud.gov.co/PortalWeb/Juridica/CU%20Otros/Instructivo_NRVCC.pdf ">https://docs.supersalud.gov.co/PortalWeb/Juridica/CU%20Otros/Instructivo_NRVCC.pdf</a>
+                </p>
+                <p>Para darle continuidad a la activación de usuario se le informara a soporte del aplicativo
+                    <strong>Genesis</strong> para la activación del usuario
+                </p>
+                <p>En caso de que el cargue no sea exitoso tras esta validación, les agradecemos remitir evidencia del
+                    inconveniente (captura de pantalla, mensaje de error, etc.) para poder revisar y dar solución
+                    oportuna.</p>
+                <p style="color: green;"><strong>- NOTA:</strong></p>
+                <p>Es fundamental tener presente que la responsabilidad de garantizar que la información reportada sea
+                    veraz, completa y de calidad recae exclusivamente en el representante legal de la entidad vigilada,
+                    conforme a lo establecido en la Circular Externa 016 de 2016 y demás normativas vigentes. Esta
+                    medida busca asegurar la transparencia y confiabilidad de los datos suministrados al sistema.</p>
+                <p>La Superintendencia Nacional de Salud no realiza correcciones ni modificaciones a los archivos
+                    cargados por las entidades vigiladas. En caso de presentarse errores, corresponde a la entidad
+                    realizar las revisiones necesarias siguiendo los instructivos establecidos, ajustar el archivo y
+                    proceder con el cargue conforme a las indicaciones del sistema NRVCC.</p>
+            </div>
+            <button onclick="copiarConFormato('respuesta22')">Copiar respuesta</button>
+        </div>
+
+        <div class="bloque">
+            <strong>Consulta:</strong> Consulta reportes a presentar<br><br>
+            <strong>Respuesta:</strong>
+            <div id="respuesta23">
+                <p>Para consultar los manuales y reportes a presentar puede realizarlo de la siguiente manera:</p>
+                <p>1. Diríjase al siguiente enlace: <strong><a
+                            href="https://www.supersalud.gov.co/es-co/transparencia-y-acceso-a-la-informacion-publica/obligacion-de-reporte-de-informacion-espec%C3%ADfica-por-parte-de-la-entidad/reporte-de-circular-unica ">https://www.supersalud.gov.co/es-co/transparencia-y-acceso-a-la-informacion-publica/obligacion-de-reporte-de-informacion-espec%C3%ADfica-por-parte-de-la-entidad/reporte-de-circular-unica
+                        </a></strong></p>
+                <p>2. Indicar el Nit en el campo consultar información de acceso, Sin el número de verificación en el
+                    campo consultar información de acceso, hacer clic en el botón "Consultar"</p>
+                <img style="height: 260px;"
+                    src="https://supersalud-my.sharepoint.com/personal/leonardo_lombana_supersalud_gov_co/Documents/Documents/guionesDeRespuesta_Web/reportes.jpg"
+                    alt="Imagen desde OneDrive">
+                <p>3. Según su clasificación de grupo filtrar en "seleccionar el tipo de vigilado para conocer los
+                    archivos que debe reportar", en su caso " " </p>
+                <img style="height: 200px;"
+                    src="https://supersalud-my.sharepoint.com/personal/leonardo_lombana_supersalud_gov_co/Documents/Documents/guionesDeRespuesta_Web/reportes1.jpg"
+                    alt="Imagen desde OneDrive">
+                <p></p>
+                <img style="height: 550px;"
+                    src="https://supersalud-my.sharepoint.com/personal/leonardo_lombana_supersalud_gov_co/Documents/Documents/guionesDeRespuesta_Web/reportes2.jpg"
+                    alt="Imagen desde OneDrive">
+                <p>4. Visualizara los siguientes campos en pantalla: </p>
+                <ul>
+                    <li><strong>Tipo:</strong> Donde encontrara los archivos a presentar.</li>
+                    <li><strong>Periocidad:</strong> En el cual se identifica cada cuanto se debe presentar dicho
+                        archivo (mensual, trimestral, anual).</li>
+                    <li><strong>Fechas de corte y reporte:</strong> Donde podrá validar con que periodicidad debe
+                        presentar el cargue de la información.</li>
+                    <li><strong>Instructivos:</strong> Donde en el enunciado resaltado en verde le dirigirá al manual
+                        correspondiente al tipo de formato, se sugiere realizar los ajustes pertinentes al archivo de
+                        acuerdo con la tabla mencionada y proceder con la validación del archivo nuevamente.</li>
+                </ul>
+                <p>En caso de que el cargue no sea exitoso tras esta validación, les agradecemos remitir evidencia del
+                    inconveniente (captura de pantalla, mensaje de error, etc.) para poder revisar y dar solución
+                    oportuna.</p>
+                <p style="color: green;"><strong>- NOTA:</strong></p>
+                <p>Es fundamental tener presente que la responsabilidad de garantizar que la información reportada sea
+                    veraz, completa y de calidad recae exclusivamente en el representante legal de la entidad vigilada,
+                    conforme a lo establecido en la Circular Externa 016 de 2016 y demás normativas vigentes. Esta
+                    medida busca asegurar la transparencia y confiabilidad de los datos suministrados al sistema.</p>
+                <p>La Superintendencia Nacional de Salud no realiza correcciones ni modificaciones a los archivos
+                    cargados por las entidades vigiladas. En caso de presentarse errores, corresponde a la entidad
+                    realizar las revisiones necesarias siguiendo los instructivos establecidos, ajustar el archivo y
+                    proceder con el cargue conforme a las indicaciones del sistema NRVCC.</p>
+            </div>
+            <button onclick="copiarConFormato('respuesta23')">Copiar respuesta</button>
+        </div>
+
+        <div class="bloque">
+            <strong>Consulta:</strong> FT021 no se presenta<br><br>
+            <strong>Respuesta:</strong>
+            <div id="respuesta24">
+                <p>Con relación a la habilitación del archivo tipo FT021 para el primer Semestre de 2025 Instrucción
+                    DÉCIMA: Se eliminan los archivos tipo FT021 - Cronograma de conciliación y Depuración y el archivo
+                    tipo FT023 - Link de Consulta del proceso de los capítulos (i) Entidades Promotoras de Salud del
+                    régimen contributivo, (ii) Entidades adaptadas al sistema, (iii) Entidades Promotoras de salud del
+                    régimen subsidiado, (iv) Entidades Territoriales, del Título XI – Anexos Técnicos
+                    de la Circular Única, a partir de la expedición de la presente circular. Al ser eliminados los
+                    archivos No se habilitan para el reporte de primer semestre de 2025. </p>
+                <img style="height: 70px;"
+                    src="https://supersalud-my.sharepoint.com/personal/leonardo_lombana_supersalud_gov_co/Documents/Documents/guionesDeRespuesta_Web/ft021.jpg"
+                    alt="Imagen desde OneDrive">
+                <p>Adicionalmente se adjunta enlace en el que encontrara la resolución correspondiente donde se puede
+                    consultar la información </p>
+                <p><a
+                        href="https://consultorsalud.com/wp-content/uploads/2025/08/Circular-externa-numero-2025151000000007-5-de-2025-1.pdf">https://consultorsalud.com/wp-content/uploads/2025/08/Circular-externa-numero-2025151000000007-5-de-2025-1.pdf</a>
+                </p>
+                <p>En caso de que el cargue no sea exitoso tras esta validación, les agradecemos remitir evidencia del
+                    inconveniente (captura de pantalla, mensaje de error, etc.) para poder revisar y dar solución
+                    oportuna. </p>
+                <p style="color: green;"><strong>- NOTA:</strong></p>
+                <p>Es fundamental tener presente que la responsabilidad de garantizar que la información reportada sea
+                    veraz, completa y de calidad recae exclusivamente en el representante legal de la entidad vigilada,
+                    conforme a lo establecido en la Circular Externa 016 de 2016 y demás normativas vigentes. Esta
+                    medida busca asegurar la transparencia y confiabilidad de los datos suministrados al sistema.</p>
+                <p>La Superintendencia Nacional de Salud no realiza correcciones ni modificaciones a los archivos
+                    cargados por las entidades vigiladas. En caso de presentarse errores, corresponde a la entidad
+                    realizar las revisiones necesarias siguiendo los instructivos establecidos, ajustar el archivo y
+                    proceder con el cargue conforme a las indicaciones del sistema NRVCC.</p>
+            </div>
+            <button onclick="copiarConFormato('respuesta24')">Copiar respuesta</button>
+        </div>
+
+        <div class="bloque">
+            <strong>Consulta:</strong> Falla interna o general<br><br>
+            <strong>Respuesta:</strong>
+            <div id="respuesta25">
+                <p>La novedad presentada recientemente con la línea de negocio ha sido solucionada exitosamente. Esta
+                    situación se debió a un proceso de mantenimiento y actualización en la plataforma, lo cual pudo
+                    haber afectado temporalmente algunos cargues.</p>
+                <p>Agradecemos su comprensión y les solicitamos lo siguiente: </p>
+                <p>A los usuarios que reportaron inconvenientes con el cargue de archivos, por favor realizar nuevamente
+                    el proceso de cargue en la plataforma.</p>
+                <p>En caso de que el cargue no sea exitoso tras esta validación, les agradecemos remitir evidencia del
+                    inconveniente (captura de pantalla, mensaje de error, etc.) para poder revisar y dar solución
+                    oportuna. </p>
+                <p style="color: green;"><strong>- NOTA:</strong></p>
+                <p>Es fundamental tener presente que la responsabilidad de garantizar que la información reportada sea
+                    veraz, completa y de calidad recae exclusivamente en el representante legal de la entidad vigilada,
+                    conforme a lo establecido en la Circular Externa 016 de 2016 y demás normativas vigentes. Esta
+                    medida busca asegurar la transparencia y confiabilidad de los datos suministrados al sistema.</p>
+                <p>La Superintendencia Nacional de Salud no realiza correcciones ni modificaciones a los archivos
+                    cargados por las entidades vigiladas. En caso de presentarse errores, corresponde a la entidad
+                    realizar las revisiones necesarias siguiendo los instructivos establecidos, ajustar el archivo y
+                    proceder con el cargue conforme a las indicaciones del sistema NRVCC.</p>
+            </div>
+            <button onclick="copiarConFormato('respuesta25')">Copiar respuesta</button>
+        </div>
+
+        <div class="bloque">
+            <strong>Consulta:</strong> Valores hijos FT001<br><br>
+            <strong>Respuesta:</strong>
+            <div id="respuesta26">
+                <p>Como lo indica en mensaje de error se encuentra errores de validación en la información reportada.
+                </p>
+                <p>Cuando la plataforma informa que la suma de las cuentas hijo no coincide con lo reportado en la
+                    cuenta padre es importante que tenga presente que los códigos a un digito corresponden a la clase, a
+                    dos dígitos al grupo, a cuatro dígitos a la cuenta, a 6 dígitos a la subcuenta y a 8 dígitos el
+                    identificado de negocio.</p>
+                <img style="height: 70px;"
+                    src="https://supersalud-my.sharepoint.com/personal/leonardo_lombana_supersalud_gov_co/Documents/Documents/guionesDeRespuesta_Web/hijos.jpg"
+                    alt="Imagen desde OneDrive">
+                <p>Cada cuenta debe estar correctamente estructurada. Una cuenta padre debe tener cuentas hijos, y
+                    estas, a su vez, deben estar relacionadas correctamente. Recordar de la sumatoria de las cuentas
+                    hijo debe de ser igual al valor reportado en la cuenta padre. </p>
+                <p> <strong>Ejemplo:</strong> si se tiene una cuenta clase 1 en donde se registra un valor de 1000000
+                    esta debe de contar con un código hijo grupo 11, la suma de todos los códigos hijo grupo que se
+                    reporten, debe de ser el mismo valor registrado en la clase: </p>
+                <img style="height: 70px;"
+                    src="https://supersalud-my.sharepoint.com/personal/leonardo_lombana_supersalud_gov_co/Documents/Documents/guionesDeRespuesta_Web/hijos1.jpg"
+                    alt="Imagen desde OneDrive">
+                <p>Continuando con el ejemplo, los códigos que se desagregan del grupo 11, como el código 1101 y 1102 la
+                    sumatoria de estos códigos debe de ser igual al valor registrado del código padre grupo 11: </p>
+                <img style="height: 70px;"
+                    src="https://supersalud-my.sharepoint.com/personal/leonardo_lombana_supersalud_gov_co/Documents/Documents/guionesDeRespuesta_Web/hijos2.jpg"
+                    alt="Imagen desde OneDrive">
+                <p>Como se puede observar la sumatoria de los códigos hijos de cuatro dígitos (1201,1202) debe de ser
+                    igual a la del padre, código dos dígitos (11,12) y estos a su vez debe ser igual a lo registrado en
+                    el código padre de un digito (1). Este criterio aplica para todos los códigos concepto que se
+                    registre en la columna 1 del archivo tipo. </p>
+                <p>Es importante tener en cuenta que el archivo tipo de debe cumplir el principio de la ecuación
+                    contable, en donde la resta del código concepto 1 activo, código concepto 2 pasivo y código concepto
+                    3 patrimonio debe dar cero, en caso de que no se cumpla esta ecuación, quiere decir que se tiene un
+                    error en los valores reportados. </p>
+                <p>Así mismo, debe de tener presente la ecuación del resultado, donde la resta entre el código concepto
+                    4 patrimonio, código concepto 5 gastos y código concepto 6 costos debe de ser igual a cero, en caso
+                    tal de que la diferencia de un valor mayor o menor a cero se debe de revisar los valores registrados
+                    en el archivo tipo.</p>
+                <p>- Adicionalmente se adjunta enlace en el que encontrara el manual de gestión del archivo FT001</p>
+                <p><a
+                        href="https://docs.supersalud.gov.co/PortalWeb/metodologias/OtrosDocumentosMetodologias/INSTRUCTIVO%20FT001.pdf">https://docs.supersalud.gov.co/PortalWeb/metodologias/OtrosDocumentosMetodologias/INSTRUCTIVO%20FT001.pdf</a>
+                </p>
+                <p>En caso de que el cargue no sea exitoso tras esta validación, les agradecemos remitir evidencia del
+                    inconveniente (captura de pantalla, mensaje de error, etc.) para poder revisar y dar solución
+                    oportuna. </p>
+                <p style="color: green;"><strong>- NOTA:</strong></p>
+                <p>Es fundamental tener presente que la responsabilidad de garantizar que la información reportada sea
+                    veraz, completa y de calidad recae exclusivamente en el representante legal de la entidad vigilada,
+                    conforme a lo establecido en la Circular Externa 016 de 2016 y demás normativas vigentes. Esta
+                    medida busca asegurar la transparencia y confiabilidad de los datos suministrados al sistema.</p>
+                <p>La Superintendencia Nacional de Salud no realiza correcciones ni modificaciones a los archivos
+                    cargados por las entidades vigiladas. En caso de presentarse errores, corresponde a la entidad
+                    realizar las revisiones necesarias siguiendo los instructivos establecidos, ajustar el archivo y
+                    proceder con el cargue conforme a las indicaciones del sistema NRVCC.</p>
+            </div>
+            <button onclick="copiarConFormato('respuesta26')">Copiar respuesta</button>
+        </div>
+
+        <div class="bloque">
+            <strong>Consulta:</strong> Error firma digital<br><br>
+            <strong>Respuesta:</strong>
+            <div id="respuesta27">
+                <p>1. Tener en cuenta que las extensiones de los archivos deben estar en minúscula.</p>
+                <p>2. Se recomienda validar primero el archivo teniendo en cuenta que “La validación de los archivos no
+                    corresponde al envío oficial de la información, si va a reportar de manera oficial por favor
+                    diríjase a la opción cargar. Recuerde que la información financiera ahora debe ser reportada en
+                    pesos y no en miles.”</p>
+                <p>3. Adicionalmente para la opción de CARGA, estos archivos deben ser firmados digitalmente por el
+                    Representante Legal, Contador y si la entidad vigilada cuenta con Revisor Fiscal, también debe estar
+                    firmada por el Revisor Fiscal. por Ejemplo:</p>
+                <p>- Archivo sin firma: XXXXXXXXXX802022FT001.xml</p>
+                <p>- Archivo firmado: XXXXXXXXXX802022FT001.xml.p7z</p>
+                <img style="height: 270px;"
+                    src="https://supersalud-my.sharepoint.com/personal/leonardo_lombana_supersalud_gov_co/Documents/Documents/guionesDeRespuesta_Web/firma.jpg"
+                    alt="Imagen desde OneDrive">
+                <p>3. Para VALIDAR los archivos este no debe contener la firma digital y el archivo no debe tener las
+                    extensiones. .p7z o .firm solo la extensión. </p>
+                <p>4. Para CARGAR, los archivos este debe contener las extensiones (p7z o .firm).</p>
+                <p>5. La opción VALIDAR ARCHIVO le permite verificar si los archivos que va a reportar se encuentran de
+                    manera correcta. Si va a reportar de manera oficial por favor diríjase a la opción CARGAR ARCHIVO.
+                </p>
+                <p>- Adicionalmente se adjunta enlace en el que encontrara el manual de gestión del archivo FT001</p>
+                <p><a
+                        href="https://docs.supersalud.gov.co/PortalWeb/metodologias/OtrosDocumentosMetodologias/INSTRUCTIVO%20FT001.pdf">https://docs.supersalud.gov.co/PortalWeb/metodologias/OtrosDocumentosMetodologias/INSTRUCTIVO%20FT001.pdf</a>
+                </p>
+                <p>En caso de que el cargue no sea exitoso tras esta validación, les agradecemos remitir evidencia del
+                    inconveniente (captura de pantalla, mensaje de error, etc.) para poder revisar y dar solución
+                    oportuna.</p>
+                <p style="color: green;"><strong>- NOTA:</strong></p>
+                <p>Es fundamental tener presente que la responsabilidad de garantizar que la información reportada sea
+                    veraz, completa y de calidad recae exclusivamente en el representante legal de la entidad vigilada,
+                    conforme a lo establecido en la Circular Externa 016 de 2016 y demás normativas vigentes. Esta
+                    medida busca asegurar la transparencia y confiabilidad de los datos suministrados al sistema.</p>
+                <p>La Superintendencia Nacional de Salud no realiza correcciones ni modificaciones a los archivos
+                    cargados por las entidades vigiladas. En caso de presentarse errores, corresponde a la entidad
+                    realizar las revisiones necesarias siguiendo los instructivos establecidos, ajustar el archivo y
+                    proceder con el cargue conforme a las indicaciones del sistema NRVCC.</p>
+            </div>
+            <button onclick="copiarConFormato('respuesta27')">Copiar respuesta</button>
+        </div>
+
+        <div class="bloque">
+            <strong>Consulta:</strong> La sumatoria de los saldos no corresponde<br><br>
+            <strong>Respuesta:</strong>
+            <div id="respuesta28">
+                <p>El error corresponde porque en la sumatoria del campo saldo, tener en cuenta que el valor que reporta
+                    se verifica con los saldos que según el Instructivo del Archivo Tipo FT003, se compara en el archivo
+                    tipo FT001 con los saldos AT FT001 – 02 por tanto no debe dar diferencia.</p>
+                <p>El error se presenta porque, al realizar la sumatoria del campo "saldo", el valor reportado no
+                    coincide con el que debería reflejarse según el instructivo del archivo tipo FT003.
+                    Para validar esta información, se realiza una comparación con los saldos reportados en el archivo
+                    tipo FT001, específicamente en los campos AT FT001 – 02,
+                    que corresponde a los valores de las tablas de referencia del catálogo financiero y cuentas
+                    negativas. Al hacer esta verificación, se identifica una diferencia entre los saldos reportados en
+                    ambos archivos. </p>
+                <p>- Adicionalmente se adjunta enlace en el que encontrara el manual de gestión del archivo FT001</p>
+                <p><a
+                        href="https://docs.supersalud.gov.co/PortalWeb/metodologias/OtrosDocumentosMetodologias/INSTRUCTIVO%20FT001.pdf">https://docs.supersalud.gov.co/PortalWeb/metodologias/OtrosDocumentosMetodologias/INSTRUCTIVO%20FT001.pdf</a>
+                </p>
+                <p>En caso de que el cargue no sea exitoso tras esta validación, les agradecemos remitir evidencia del
+                    inconveniente (captura de pantalla, mensaje de error, etc.) para poder revisar y dar solución
+                    oportuna.</p>
+                <p style="color: green;"><strong>- NOTA:</strong></p>
+                <p>Es fundamental tener presente que la responsabilidad de garantizar que la información reportada sea
+                    veraz, completa y de calidad recae exclusivamente en el representante legal de la entidad vigilada,
+                    conforme a lo establecido en la Circular Externa 016 de 2016 y demás normativas vigentes. Esta
+                    medida busca asegurar la transparencia y confiabilidad de los datos suministrados al sistema.</p>
+                <p>La Superintendencia Nacional de Salud no realiza correcciones ni modificaciones a los archivos
+                    cargados por las entidades vigiladas. En caso de presentarse errores, corresponde a la entidad
+                    realizar las revisiones necesarias siguiendo los instructivos establecidos, ajustar el archivo y
+                    proceder con el cargue conforme a las indicaciones del sistema NRVCC.</p>
+            </div>
+            <button onclick="copiarConFormato('respuesta28')">Copiar respuesta</button>
+        </div>
+
+        <div class="bloque">
+            <strong>Consulta:</strong> Validar historial de cargue<br><br>
+            <strong>Respuesta:</strong>
+            <div id="respuesta29">
+                <p>Para realizar la validación de su historial de archivos cargados en la plataforma le invitamos a
+                    seguir los siguientes pasos:</p>
+                <p>1. Ingresar a la plataforma nrvcc: <a
+                        href="https://nrvcc.supersalud.gov.co/Account/Login">https://nrvcc.supersalud.gov.co/Account/Login</a>
+                </p>
+                <p><strong>- Usuario:</strong> NIT de la entidad sin dígito de verificación</p>
+                <p><strong>- Contraseña:</strong> Super.2019</p>
+                <p>2. En la barra de menú dirigirse a “cargar archivo”</p>
+                <img style="height: 30px;"
+                    src="https://supersalud-my.sharepoint.com/personal/leonardo_lombana_supersalud_gov_co/Documents/Documents/guionesDeRespuesta_Web/historial.jpg"
+                    alt="Imagen desde OneDrive">
+                <p>3. Identificar que se está en la pestaña de cargar archivos.</p>
+                <img style="height: 140px;"
+                    src="https://supersalud-my.sharepoint.com/personal/leonardo_lombana_supersalud_gov_co/Documents/Documents/guionesDeRespuesta_Web/historial9.jpg"
+                    alt="Imagen desde OneDrive">
+                <p>4. Seleccionar la vigencia (años) en la cual se requiere hacer la validación.</p>
+                <img style="height: 180px;"
+                    src="https://supersalud-my.sharepoint.com/personal/leonardo_lombana_supersalud_gov_co/Documents/Documents/guionesDeRespuesta_Web/historial10.jpg"
+                    alt="Imagen desde OneDrive">
+                <p>5. Seleccionar el tipo de reporte a consultar</p>
+                <img style="height: 150px;"
+                    src="https://supersalud-my.sharepoint.com/personal/leonardo_lombana_supersalud_gov_co/Documents/Documents/guionesDeRespuesta_Web/historial3.jpg"
+                    alt="Imagen desde OneDrive">
+                <p>6. Seleccionar la periocidad que se desea consultar.</p>
+                <img style="height: 150px;"
+                    src="https://supersalud-my.sharepoint.com/personal/leonardo_lombana_supersalud_gov_co/Documents/Documents/guionesDeRespuesta_Web/historial4.jpg"
+                    alt="Imagen desde OneDrive">
+                <p>7. Hacer clic en el botón “Validar”</p>
+                <img style="height: 150px;"
+                    src="https://supersalud-my.sharepoint.com/personal/leonardo_lombana_supersalud_gov_co/Documents/Documents/guionesDeRespuesta_Web/historial5.jpg"
+                    alt="Imagen desde OneDrive">
+                <p>8. Hacer clic en el botón “Historial”</p>
+                <img style="height: 140px;"
+                    src="https://supersalud-my.sharepoint.com/personal/leonardo_lombana_supersalud_gov_co/Documents/Documents/guionesDeRespuesta_Web/historial6.jpg"
+                    alt="Imagen desde OneDrive">
+                <p>9. Le permitira visualizar los archivos cargados (nombre, fecha, estado envió) </p>
+                <img style="height: 150px;"
+                    src="https://supersalud-my.sharepoint.com/personal/leonardo_lombana_supersalud_gov_co/Documents/Documents/guionesDeRespuesta_Web/historial7.jpg"
+                    alt="Imagen desde OneDrive">
+                <p>10. Le permitira visualizar los archivos cargados (nombre, fecha, estado envió) </p>
+                <img style="height: 190px;"
+                    src="https://supersalud-my.sharepoint.com/personal/leonardo_lombana_supersalud_gov_co/Documents/Documents/guionesDeRespuesta_Web/historial8.jpg"
+                    alt="Imagen desde OneDrive">
+                <p>Este procedimiento le permite ver el historial de archivos cargados, adicionalmente puede realizar el
+                    mismo procedimiento en la pestaña de “Validar archivo” para visualizar que archivos puedan estar
+                    validados y no cargados.</p>
+                <p>Si se requiere hacer un cargue nuevo se recomienda validar primero el archivo teniendo en cuenta que
+                    “La validación de los archivos no corresponde al envío oficial de la información,
+                    si va a reportar de manera oficial por favor diríjase a la opción cargar. Recuerde que la
+                    información financiera ahora debe ser reportada en pesos y no en miles.” </p>
+                <p>En caso de que el cargue no sea exitoso tras esta validación, les agradecemos remitir evidencia del
+                    inconveniente (captura de pantalla, mensaje de error, etc.) para poder revisar y dar solución
+                    oportuna. </p>
+                <p style="color: green;"><strong>- NOTA:</strong></p>
+                <p>Es fundamental tener presente que la responsabilidad de garantizar que la información reportada sea
+                    veraz, completa y de calidad recae exclusivamente en el representante legal de la entidad vigilada,
+                    conforme a lo establecido en la Circular Externa 016 de 2016 y demás normativas vigentes. Esta
+                    medida busca asegurar la transparencia y confiabilidad de los datos suministrados al sistema.</p>
+                <p>La Superintendencia Nacional de Salud no realiza correcciones ni modificaciones a los archivos
+                    cargados por las entidades vigiladas. En caso de presentarse errores, corresponde a la entidad
+                    realizar las revisiones necesarias siguiendo los instructivos establecidos, ajustar el archivo y
+                    proceder con el cargue conforme a las indicaciones del sistema NRVCC.</p>
+            </div>
+            <button onclick="copiarConFormato('respuesta29')">Copiar respuesta</button>
+        </div>
+
+        <div class="bloque">
+            <strong>Consulta:</strong> Caso duplicado<br><br>
+            <strong>Respuesta:</strong>
+            <div id="respuesta30">
+                <p>Según la solicitud se informa que la consulta ya se encuentra siendo gestionada por competencia
+                    interna al área o profesional
+                    que corresponde donde están realizando las validaciones correspondientes para el alcance requerido,
+                    se dará respuesta con referencia al
+                    correo enviado anteriormente para mantener la trazabilidad de los correos y seguimiento de la
+                    solicitud. </p>
+                <p>Para evitar la duplicidad de casos y poder mantener el historial de soporte, por favor seguir la
+                    siguiente traza de correos.</p>
+            </div>
+            <button onclick="copiarConFormato('respuesta30')">Copiar respuesta</button>
+        </div>
+
+        <div class="bloque">
+            <strong>Consulta:</strong> Solicitud carta o correo retransmision supersalud<br><br>
+            <strong>Respuesta:</strong>
+            <div id="respuesta31">
+                <p>Por favor enviar adjunto la carta o correo del comunicado en el cual la entidad les solicita realizar
+                    la retransmisión de ese año y periodo con la finalidad de validar que se encuentre habilitado, en
+                    caso contrario se debe trasladar la gestión por competencia interna al área o profesional que
+                    corresponde, donde podrán brindarle el alcance requerido.</p>
+            </div>
+            <button onclick="copiarConFormato('respuesta31')">Copiar respuesta</button>
+        </div>
+
+        <div class="bloque">
+            <strong>Consulta:</strong> Respuesta profesional o areá encargada<br><br>
+            <strong>Respuesta:</strong>
+            <div id="respuesta32">
+                <p>Se valida con el área o profesional correspondiente informa que se realizó un ajuste en la
+                    plataforma, por favor realizar la prueba ingresando a la plataforma en la pestaña "Validar Archivo"
+                    seleccionar el año, reporte y periodo, posteriormente en “Cargar archivo”</p>
+                <p>En caso de que el cargue no sea exitoso tras esta validación, les agradecemos remitir evidencia del
+                    inconveniente (captura de pantalla, mensaje de error, etc.) para poder revisar y dar solución
+                    oportuna. </p>
+                <p style="color: green;"><strong>- NOTA:</strong></p>
+                <p>Es fundamental tener presente que la responsabilidad de garantizar que la información reportada sea
+                    veraz, completa y de calidad recae exclusivamente en el representante legal de la entidad vigilada,
+                    conforme a lo establecido en la Circular Externa 016 de 2016 y demás normativas vigentes. Esta
+                    medida busca asegurar la transparencia y confiabilidad de los datos suministrados al sistema.</p>
+                <p>La Superintendencia Nacional de Salud no realiza correcciones ni modificaciones a los archivos
+                    cargados por las entidades vigiladas. En caso de presentarse errores, corresponde a la entidad
+                    realizar las revisiones necesarias siguiendo los instructivos establecidos, ajustar el archivo y
+                    proceder con el cargue conforme a las indicaciones del sistema NRVCC.</p>
+            </div>
+            <button onclick="copiarConFormato('respuesta32')">Copiar respuesta</button>
+        </div>
+
+        <div class="bloque">
+            <strong>Consulta:</strong> Buscar historial correo<br><br>
+            <strong>Respuesta:</strong>
+            <div id="respuesta33">
+                <p>Con el fin de brindarle apoyo respecto al comunicado que nos compartió anteriormente y para poder
+                    ayudarle de la mejor manera posible, ¿sería tan amable de confirmarnos algunos detalles adicionales?
+                    Por ejemplo:</p>
+                <p>¿Cuál fue el correo electrónico desde el cual se envió el mensaje del 09 de septiembre? </p>
+                <p>¿A qué dirección de correo fue enviado?</p>
+                <p>¿Podría compartirnos el asunto del correo o una copia del mensaje enviado?</p>
+                <p>De ser posible el asunto sobre el cual fue enviado el correo</p>
+                <p>Actualmente no encontramos información en el historial de correos que nos permita rastrear ese envío,
+                    por lo que estos datos nos ayudarían a verificar si fue recibido correctamente y tomar las acciones
+                    correspondientes.</p>
+            </div>
+            <button onclick="copiarConFormato('respuesta33')">Copiar respuesta</button>
+        </div>
+
+        <div class="bloque">
+            <strong>Consulta:</strong> Realizar prueba de cargue<br><br>
+            <strong>Respuesta:</strong>
+            <div id="respuesta34">
+                <p>Se valida con el área o profesional correspondiente informa que se realizó un ajuste en la
+                    plataforma, se realiza la modificación correspondiente por favor realizar la prueba ingresando a la
+                    plataforma nrvcc, inicialmente en la pestaña "Validar Archivo" seleccionar el año, reporte y
+                    periodo, posteriormente realizar el cargue oficiale en la pestaña "Cargar Archivo". </p>
+                <p>Si se requiere hacer un cargue nuevo se recomienda validar primero el archivo teniendo en cuenta que
+                    “La validación de los archivos no corresponde al envío oficial de la información, si va a reportar
+                    de manera oficial por favor diríjase a la opción cargar. Recuerde que la información financiera
+                    ahora debe ser reportada en pesos y no en miles.”</p>
+                <p>En caso de que el cargue no sea exitoso tras esta validación, les agradecemos remitir evidencia del
+                    inconveniente (captura de pantalla, mensaje de error, etc.) para poder revisar y dar solución
+                    oportuna. </p>
+                <p style="color: green;"><strong>- NOTA:</strong></p>
+                <p>Es fundamental tener presente que la responsabilidad de garantizar que la información reportada sea
+                    veraz, completa y de calidad recae exclusivamente en el representante legal de la entidad vigilada,
+                    conforme a lo establecido en la Circular Externa 016 de 2016 y demás normativas vigentes. Esta
+                    medida busca asegurar la transparencia y confiabilidad de los datos suministrados al sistema.</p>
+                <p>La Superintendencia Nacional de Salud no realiza correcciones ni modificaciones a los archivos
+                    cargados por las entidades vigiladas. En caso de presentarse errores, corresponde a la entidad
+                    realizar las revisiones necesarias siguiendo los instructivos establecidos, ajustar el archivo y
+                    proceder con el cargue conforme a las indicaciones del sistema NRVCC.</p>
+            </div>
+            <button onclick="copiarConFormato('respuesta34')">Copiar respuesta</button>
+        </div>
+
+        <div class="bloque">
+            <strong>Consulta:</strong> Restablecimiento contraseña<br><br>
+            <strong>Respuesta:</strong>
+            <div id="respuesta35">
+                <p>Se restablece la contraseña Por favor ingrese NRVCC con las siguientes credenciales:</p>
+                <p>Ingresar a la plataforma nrvcc: <a
+                        href="https://nrvcc.supersalud.gov.co/Account/Login">https://nrvcc.supersalud.gov.co/Account/Login</a>
+                </p>
+                <p><strong>- Usuario:</strong> NIT de la entidad sin dígito de verificación</p>
+                <p><strong>- Contraseña:</strong> Super.2019</p>
+                <p>Realizar la prueba ingresando a la plataforma nrvcc inicialmente en la pestaña "Validar Archivo"
+                    seleccionar el año, reporte y periodo, posteriormente realizar el cargue oficiale en la pestaña
+                    "Cargar Archivo".</p>
+                <p>Si se requiere hacer un cargue nuevo se recomienda validar primero el archivo teniendo en cuenta que
+                    “La validación de los archivos no corresponde al envío oficial de la información, si va a reportar
+                    de manera oficial por favor diríjase a la opción cargar. Recuerde que la información financiera
+                    ahora debe ser reportada en pesos y no en miles.”</p>
+                <p>En caso de que el cargue no sea exitoso tras esta validación, les agradecemos remitir evidencia del
+                    inconveniente (captura de pantalla, mensaje de error, etc.) para poder revisar y dar solución
+                    oportuna. </p>
+                <p style="color: green;"><strong>- NOTA:</strong></p>
+                <p>Es fundamental tener presente que la responsabilidad de garantizar que la información reportada sea
+                    veraz, completa y de calidad recae exclusivamente en el representante legal de la entidad vigilada,
+                    conforme a lo establecido en la Circular Externa 016 de 2016 y demás normativas vigentes. Esta
+                    medida busca asegurar la transparencia y confiabilidad de los datos suministrados al sistema.</p>
+                <p>La Superintendencia Nacional de Salud no realiza correcciones ni modificaciones a los archivos
+                    cargados por las entidades vigiladas. En caso de presentarse errores, corresponde a la entidad
+                    realizar las revisiones necesarias siguiendo los instructivos establecidos, ajustar el archivo y
+                    proceder con el cargue conforme a las indicaciones del sistema NRVCC.</p>
+            </div>
+            <button onclick="copiarConFormato('respuesta35')">Copiar respuesta</button>
+        </div>
+
+        <div class="bloque">
+            <strong>Consulta:</strong> Pruebas de acceso usuario nrvcc<br><br>
+            <strong>Respuesta:</strong>
+            <div id="respuesta36">
+                <p>Con relación a la traza de correos me permito solicitar de su amable asesoría con respecto a la
+                    gestión que se le debe dar al siguiente vigilado o dar respuesta a la solicitud según corresponda,
+                    se realizaron las siguientes pruebas:</p>
+                <p>- Restablecimiento de contraseña desde la página nrvcc</p>
+                <p>- Restablecimiento de contraseña desde aplicativo supersalud </p>
+                <p>- Cambio de estado activo a inactivo (viceversa) </p>
+                <p>- Cambio de correo realizando prueba de envío de link </p>
+                <p>- Cambio de rol como prueba (Consulta a representante legal)</p>
+                <p>Aún con las pruebas anteriormente mencionadas el usuario no logra ingresar a la plataforma enviando
+                    el error:</p>
+            </div>
+            <button onclick="copiarConFormato('respuesta36')">Copiar respuesta</button>
+        </div>
+
+        <div class="bloque">
+            <strong>Consulta:</strong> Evidencia respuesta a vigilado<br><br>
+            <strong>Respuesta:</strong>
+            <div id="respuesta37">
+                <p>Adjunto imagen de la ultima respuesta enviada desde soporte vigilados a la entidad solicitante en la
+                    que se le informa que debe realizar la validación de la parametrización del campo nombre en los
+                    archivos que está intentando cargar, finalmente si no funciona el cargue remitir los archivos
+                    comprimidos para intentar cargarlos en un ambiente de pruebas dado que ya se han realizado varias
+                    comunicaciones tratando de solventar la novedad según los instructivos.</p>
+                <p>Adicionalmente se envía adjunto archivo correspondiente a toda la traza de mensajes gestionados desde
+                    la primera interacción hasta la última mencionada anteriormente.</p>
+            </div>
+            <button onclick="copiarConFormato('respuesta37')">Copiar respuesta</button>
+        </div>
+
+        <div class="bloque">
+            <strong>Consulta:</strong> Sumatoria saldos FT003 y FT001<br><br>
+            <strong>Respuesta:</strong>
+            <div id="respuesta38">
+                <p>El error se presenta porque, al realizar la sumatoria del campo "saldo", el valor reportado no
+                    coincide con el que debería reflejarse según el instructivo del archivo tipo FT003. Para validar
+                    esta información, se realiza una comparación con los saldos reportados en el archivo tipo FT001,
+                    específicamente en los campos AT FT001 – XX, que corresponde a los valores de las tablas de
+                    referencia del catálogo financiero y cuentas negativas. Al hacer esta verificación, se identifica
+                    una diferencia entre los saldos reportados en ambos archivos.</p>
+                <p>Al sobreponer el puntero del mouse en el tipo de archivo ft001 le mostrara que tabla del catálogo
+                    financiero debe consultar.</p>
+                <img style="height: 200px;"
+                    src="https://supersalud-my.sharepoint.com/personal/leonardo_lombana_supersalud_gov_co/Documents/Documents/guionesDeRespuesta_Web/saldos.jpg"
+                    alt="Imagen desde OneDrive">
+                <p>Este tipo de dato se genera de acuerdo con la clasificación del grupo niff relacionado a su perfil en
+                    la plataforma Nrvcc, en su caso.</p>
+                <img style="height: 340px;"
+                    src="https://supersalud-my.sharepoint.com/personal/leonardo_lombana_supersalud_gov_co/Documents/Documents/guionesDeRespuesta_Web/saldos1.jpg"
+                    alt="Imagen desde OneDrive">
+                <p>A continuación, se relaciona el enlace donde puede consultar las tablas de referencia del catálogo
+                    financiero y cuentas negativas.</p>
+                <p><a
+                        href="https://www.supersalud.gov.co/es-co/transparencia-y-acceso-a-la-informacion-publica/obligacion-de-reporte-de-informacion-espec%C3%ADfica-por-parte-de-la-entidad/reporte-de-circular-unica">https://www.supersalud.gov.co/es-co/transparencia-y-acceso-a-la-informacion-publica/obligacion-de-reporte-de-informacion-espec%C3%ADfica-por-parte-de-la-entidad/reporte-de-circular-unica</a>
+                </p>
+                <p>Seleccionar la búsqueda según el grupo de clasificación, en su caso “Grupo D2”</p>
+                <img style="height: 150px;"
+                    src="https://supersalud-my.sharepoint.com/personal/leonardo_lombana_supersalud_gov_co/Documents/Documents/guionesDeRespuesta_Web/saldos2.jpg"
+                    alt="Imagen desde OneDrive">
+                <p></p>
+                <img style="height: 270px;"
+                    src="https://supersalud-my.sharepoint.com/personal/leonardo_lombana_supersalud_gov_co/Documents/Documents/guionesDeRespuesta_Web/saldos3.jpg"
+                    alt="Imagen desde OneDrive">
+                <p>Adicionalmente verificar cuentas negativas seleccionar la hoja AT FT001-XX para verificar las cuentas
+                    que le aplica reportar a su entidad.</p>
+                <p>En los instructivos que correspondiente al archivo FT001 en el enunciado resaltado en verde lograra
+                    descargar la información como archivo Excel. Circular Externa 016 de 2016 con las tablas de los
+                    Catálogos por conceptos financieros año 2025. Ambos anexos los encontrara como se visualiza en la
+                    siguiente imagen:</p>
+                <img style="height: 270px;"
+                    src="https://supersalud-my.sharepoint.com/personal/leonardo_lombana_supersalud_gov_co/Documents/Documents/guionesDeRespuesta_Web/saldos4.jpg"
+                    alt="Imagen desde OneDrive">
+                <p>Se sugiere realizar los ajustes pertinentes al archivo de acuerdo con la tabla mencionada y proceder
+                    con la validación del archivo nuevamente.</p>
+                <p>- Adicionalmente se adjunta enlace en el que encontrara el manual de gestión del archivo FT001</p>
+                <p><a
+                        href="https://docs.supersalud.gov.co/PortalWeb/metodologias/OtrosDocumentosMetodologias/INSTRUCTIVO%20FT001.pdf">https://docs.supersalud.gov.co/PortalWeb/metodologias/OtrosDocumentosMetodologias/INSTRUCTIVO%20FT001.pdf</a>
+                </p>
+                <p>- Adicionalmente se adjunta enlace en el que encontrara el manual de gestión del archivo FT003</p>
+                <p><a
+                        href="https://docs.supersalud.gov.co/PortalWeb/metodologias/OtrosDocumentosMetodologias/INSTRUCTIVO%20FT003.pdf">https://docs.supersalud.gov.co/PortalWeb/metodologias/OtrosDocumentosMetodologias/INSTRUCTIVO%20FT003.pdf</a>
+                </p>
+                <p>En caso de que el cargue no sea exitoso tras esta validación, les agradecemos remitir evidencia del
+                    inconveniente (captura de pantalla, mensaje de error, etc.) para poder revisar y dar solución
+                    oportuna. </p>
+                <p style="color: green;"><strong>- NOTA:</strong></p>
+                <p>Es fundamental tener presente que la responsabilidad de garantizar que la información reportada sea
+                    veraz, completa y de calidad recae exclusivamente en el representante legal de la entidad vigilada,
+                    conforme a lo establecido en la Circular Externa 016 de 2016 y demás normativas vigentes. Esta
+                    medida busca asegurar la transparencia y confiabilidad de los datos suministrados al sistema.</p>
+                <p>La Superintendencia Nacional de Salud no realiza correcciones ni modificaciones a los archivos
+                    cargados por las entidades vigiladas. En caso de presentarse errores, corresponde a la entidad
+                    realizar las revisiones necesarias siguiendo los instructivos establecidos, ajustar el archivo y
+                    proceder con el cargue conforme a las indicaciones del sistema NRVCC.</p>
+            </div>
+            <button class="btnModal" data-consulta="Sumatoria saldos FT003 y FT001" data-respuesta="respuesta38">Copiar
+                respuesta - modal</button>
+            <button onclick="copiarConFormato('respuesta38')">Copiar respuesta</button>
+        </div>
+
+        <div class="bloque">
+            <strong>Consulta:</strong> Consulta copilot<br><br>
+            <strong>Respuesta:</strong>
+            <div id="respuesta39">
+                <p>Hola buen dia me ayudas con una consulta, procesa toda la información que este disponible en la
+                    supersalud en sobre como se debe realizar el cargue y diligenciamiento del archivo FT036, procesa
+                    dicha información y dame un posible guion de respuesta para atender la siguiente consulta
+                    """Estructura del archivo Invalida Número inválido 500.000.""" lo anterior basado en la imagen
+                    cargada con el nombre de ft036 (2) </p>
+            </div>
+            <button class="btnModal" data-consulta="Consulta copilot" data-respuesta="respuesta39">Copiar respuesta -
+                modal</button>
+            <button onclick="copiarTextoCopilot('respuesta39')">Copiar respuesta</button>
+        </div>
+
+
+
+        <!-- Modal -->
+
+        <div id="miModal">
+            <div class="modal-content">
+                <span id="cerrarModal"
+                    style="position:absolute; top:10px; right:15px; cursor:pointer; font-size:20px;">&times;</span>
+                <div id="contenidoModal"></div>
+                <button id="copiarModal">Copiar Todo</button>
+            </div>
+        </div>
+
+
+        <script>
+            // --- Funciones originales ---
+            async function copiarConFormato(id) {
+                const bloque = document.getElementById(id);
+                const html = `<html><body>${bloque.innerHTML}</body></html>`;
+                const blob = new Blob([html], { type: 'text/html' });
+                const data = [new ClipboardItem({ 'text/html': blob })];
+                await navigator.clipboard.write(data);
+                //alert("Texto copiado con formato");
+            }
+
+            function copiarTextoCopilot(id) {
+                const texto = document.getElementById(id).innerText;
+                navigator.clipboard.writeText(texto).then(() => {
+                    //alert("Texto para el amigo copilot");
+                });
+            }
+
+            // Scroll suave para enlaces internos
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    const offset = 80; // altura del header
+                    const top = target.getBoundingClientRect().top + window.scrollY - offset;
+                    window.scrollTo({ top, behavior: 'smooth' });
+                });
+            });
+
+            // Ajustar espacio dinámico
+            function ajustarEspacio() {
+                const nav = document.querySelector('nav');
+                const navHeight = nav ? nav.offsetHeight : 0;
+                document.body.style.paddingTop = navHeight + 'px';
+                document.querySelectorAll('[id^="respuesta"]').forEach(el => {
+                    el.style.scrollMarginTop = navHeight + 'px';
+                });
+            }
+
+            window.addEventListener('DOMContentLoaded', ajustarEspacio);
+            window.addEventListener('resize', ajustarEspacio);
+
+            // Buscador dinámico
+            document.addEventListener('DOMContentLoaded', function () {
+                const input = document.getElementById('search');
+                const btn = document.getElementById('clearSearch');
+
+                function updateBtn() { btn.style.display = input.value ? 'block' : 'none'; }
+
+                input.addEventListener('input', function () {
+                    const filter = this.value.toLowerCase();
+                    document.querySelectorAll('#menu a').forEach(link => {
+                        link.style.display = link.textContent.toLowerCase().includes(filter) ? '' : 'none';
+                    });
+                    updateBtn();
+                });
+
+                btn.addEventListener('click', function () {
+                    input.value = '';
+                    input.dispatchEvent(new Event('input'));
+                    input.focus();
+                });
+
+                updateBtn();
+            });
+
+            document.getElementById('search').addEventListener('input', function () {
+                const filter = this.value.toLowerCase();
+                document.querySelectorAll('#menu a').forEach(link => {
+                    link.style.display = link.textContent.toLowerCase().includes(filter) ? '' : 'none';
+                });
+            });
+
+            // Botón "Subir al inicio"
+            (function () {
+                const btn = document.getElementById('backToTop');
+                if (!btn) return;
+                let ticking = false;
+                const THRESHOLD = 120;
+                function onScroll() {
+                    const y = window.scrollY || document.documentElement.scrollTop;
+                    if (y > THRESHOLD) { btn.classList.add('show'); } else { btn.classList.remove('show'); }
+                    ticking = false;
+                }
+                window.addEventListener('scroll', () => {
+                    if (!ticking) { window.requestAnimationFrame(onScroll); ticking = true; }
+                }, { passive: true });
+                btn.addEventListener('click', () => {
+                    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                    window.scrollTo({ top: 0, behavior: prefersReduced ? 'auto' : 'smooth' });
+                });
+                onScroll();
+            })();
+
+            // --- Lógica para el modal ---
+            function mostrarModal(consulta, respuestaHTML, respuestaId) {
+                const modalContent = document.getElementById('contenidoModal');
+                modalContent.innerHTML = `<h4>Consulta:</h4><p>${consulta}</p><h4>Respuesta:</h4>${respuestaHTML}`;
+                modalContent.setAttribute('data-respuesta-id', respuestaId);
+                document.getElementById('miModal').style.display = 'flex';
+            }
+
+            document.getElementById('cerrarModal').addEventListener('click', () => {
+                document.getElementById('miModal').style.display = 'none';
+            });
+
+            // Botón del modal: copiar solo la respuesta con HTML completo
+            document.getElementById('copiarModal').addEventListener('click', async () => {
+                const respuestaId = document.querySelector('#contenidoModal').getAttribute('data-respuesta-id');
+                const respuestaDiv = document.getElementById(respuestaId);
+
+                if (respuestaDiv) {
+                    const htmlCompleto = `<html><body>${respuestaDiv.innerHTML}</body></html>`;
+                    const blob = new Blob([htmlCompleto], { type: 'text/html' });
+                    const data = [new ClipboardItem({ 'text/html': blob })];
+
+                    try {
+                        await navigator.clipboard.write(data);
+                        //alert('Respuesta copiada con formato (texto + imágenes)');
+                    } catch (err) {
+                        alert('Error al copiar con formato: ' + err);
+                    }
+                } else {
+                    alert('No se encontró el contenido de la respuesta');
+                }
+            });
+
+            // Botones para abrir modal
+            document.querySelectorAll('.btnModal').forEach(boton => {
+                boton.addEventListener('click', () => {
+                    const consulta = boton.getAttribute('data-consulta');
+                    const respuestaId = boton.getAttribute('data-respuesta');
+                    const respuestaHTML = document.getElementById(respuestaId).innerHTML;
+
+                    // Copia rápida de la respuesta en texto plano
+                    navigator.clipboard.writeText(document.getElementById(respuestaId).innerText).then(() => {
+                    //alert('Respuesta copiada');
+                        mostrarModal(consulta, respuestaHTML, respuestaId);
+                    });
+                });
+            });
+        </script>
+
+
+    </div>
+
+</body>
+
+</html>
